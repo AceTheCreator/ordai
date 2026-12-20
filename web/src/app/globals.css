@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0a0a0a;
+  --color-ink-2: #111110;
+  --color-ink-3: #1a1918;
+  --color-bone: #efece5;
+  --color-bone-2: #d9d5cc;
+  --color-paper: #f3f1ec;
+  --color-paper-2: #faf9f6;
+  --color-mute: #8c897f;
+  --color-line: rgb(239 236 229 / 0.1);
+  --color-line-2: rgb(239 236 229 / 0.2);
+  --color-rule: rgb(10 10 10 / 0.1);
+  --color-signal: #ff6a2b;
+  --color-signal-soft: #ff9a62;
+  --color-amber: #f6c58a;
+  --color-plum: #2a1f3d;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-pulse-ring: pulse-ring 2s var(--ease-out-expo) infinite;
+  --animate-rise: rise 1s var(--ease-out-expo) both;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.8); opacity: 0.7; }
+    100% { transform: scale(2.4); opacity: 0; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply font-sans text-bone antialiased;
+    text-rendering: optimizeLegibility;
+    /* The frame: a warm gradient that shows in the gutters between panels. */
+    background: linear-gradient(
+        180deg,
+        #1a0d07 0%,
+        #5a2410 12%,
+        #b8471c 30%,
+        #e7a067 46%,
+        #6b3a52 66%,
+        #2a1f3d 82%,
+        #120d18 100%
+      )
+      fixed;
+  }
+  /* ---- Light theme: same tokens, new values (set by the toggle in the footer) ---- */
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --color-ink: #f6f4ef;
+    --color-ink-2: #eeebe4;
+    --color-ink-3: #e5e1d9;
+    --color-bone: #121110;
+    --color-bone-2: #3b3934;
+    --color-paper: #121110;
+    --color-paper-2: #1c1b19;
+    --color-mute: #75726a;
+    --color-line: rgb(18 17 16 / 0.1);
+    --color-line-2: rgb(18 17 16 / 0.2);
+    --color-rule: rgb(246 244 239 / 0.12);
+    --color-signal-soft: #c2410c;
+  }
+  :root[data-theme="light"] body {
+    background: linear-gradient(
+        180deg,
+        #f1e7dc 0%,
+        #f3cba9 14%,
+        #f39e6b 32%,
+        #f6cda4 48%,
+        #dcb9c6 66%,
+        #c6bfdb 84%,
+        #ebe8f0 100%
+      )
+      fixed;
+  }
+  :root { color-scheme: dark; }
+
+  ::selection {
+    @apply bg-signal text-ink;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-signal;
+  }
+}
+
+@layer components {
+  /* Page frame + panels */
+  .frame {
+    @apply mx-auto flex w-full max-w-[1440px] flex-col gap-2 p-2 sm:gap-3 sm:p-3;
+  }
+  .panel {
+    @apply relative bg-ink;
+  }
+  .panel-light {
+    @apply relative bg-paper text-ink;
+  }
+  .pad {
+    @apply px-5 py-14 sm:px-8 md:py-20 lg:px-12;
+  }
+
+  /* Type */
+  .label {
+    @apply font-mono text-[11px] leading-none tracking-[0.14em] uppercase;
+  }
+  .chip {
+    @apply inline-flex items-center border border-current/20 bg-current/[0.05] px-2.5 py-1.5 font-mono text-[11px] leading-none tracking-[0.14em] uppercase;
+  }
+  .h-display {
+    @apply text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.94] font-medium tracking-[-0.05em] text-balance;
+  }
+  .h-section {
+    @apply text-[clamp(2rem,4.4vw,3.75rem)] leading-[1] font-medium tracking-[-0.045em] text-balance;
+  }
+  /* Second tone in two-tone headlines (text wrapped in *asterisks*). */
+  .accent {
+    @apply opacity-45;
+  }
+
+  /* Blueprint grid with crosshairs */
+  .blueprint {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M0 .5H72M.5 0V72' stroke='%23efece5' stroke-opacity='.045'/%3E%3Cpath d='M31 36.5h11M36.5 31v11' stroke='%23efece5' stroke-opacity='.2'/%3E%3C/svg%3E");
+    background-size: 72px 72px;
+  }
+  .blueprint-light {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M0 .5H72M.5 0V72' stroke='%230a0a0a' stroke-opacity='.05'/%3E%3Cpath d='M31 36.5h11M36.5 31v11' stroke='%230a0a0a' stroke-opacity='.18'/%3E%3C/svg%3E");
+    background-size: 72px 72px;
+  }
+  /* In light mode the two grids swap: dark panels get the light grid and vice versa. */
+  :root[data-theme="light"] .blueprint {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2772%27 height=%2772%27%3E%3Cpath d=%27M0 .5H72M.5 0V72%27 stroke=%27%23121110%27 stroke-opacity=%27.06%27/%3E%3Cpath d=%27M31 36.5h11M36.5 31v11%27 stroke=%27%23121110%27 stroke-opacity=%27.22%27/%3E%3C/svg%3E");
+  }
+  :root[data-theme="light"] .blueprint-light {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2772%27 height=%2772%27%3E%3Cpath d=%27M0 .5H72M.5 0V72%27 stroke=%27%23efece5%27 stroke-opacity=%27.05%27/%3E%3Cpath d=%27M31 36.5h11M36.5 31v11%27 stroke=%27%23efece5%27 stroke-opacity=%27.2%27/%3E%3C/svg%3E");
+  }
+
+  /* Switching themes snaps instantly instead of half-animating. */
+  .theme-switching *,
+  .theme-switching *::before,
+  .theme-switching *::after {
+    transition: none !important;
+  }
+}
+
+/* Word masks for split headings (animated by components/ScrollFX.tsx). */
+.split-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* room for descenders inside the mask */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.split-i {
+  display: inline-block;
+}
+
+/* Pre-hide animated elements before first paint. Only applies when the head
+   script set .js (motion allowed + JS running); ScrollFX animates them in. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  .js [data-split] .split-i {
+    transform: translateY(105%);
+  }
+  .js [data-draw] {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Theme toggle (unlayered so it wins over utility classes). The active option is
+   derived from the html attribute, so the server markup never mismatches. */
+.theme-opt {
+  color: color-mix(in oklab, var(--color-bone) 60%, transparent);
+}
+.theme-opt:hover,
+:root[data-theme="light"] .theme-opt[data-opt="dark"]:hover {
+  color: var(--color-bone);
+}
+.theme-opt[data-opt="dark"],
+:root[data-theme="light"] .theme-opt[data-opt="light"] {
+  background: var(--color-bone);
+  color: var(--color-ink);
+}
+:root[data-theme="light"] .theme-opt[data-opt="dark"] {
+  background: transparent;
+  color: color-mix(in oklab, var(--color-bone) 60%, transparent);
+}
