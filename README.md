@@ -2,14 +2,13 @@
 
 Website for **Ordai**, an AI agency that designs, builds and runs AI agents and automation for growing businesses.
 
-The site lives in [`web/`](web/): a fully static Next.js site with two pages, the homepage (`/`) and About (`/about`).
+A fully static Next.js site with two pages, the homepage (`/`) and About (`/about`).
 
 ## Quick start
 
 Requires Node 20+ and [pnpm](https://pnpm.io).
 
 ```bash
-cd web
 pnpm install
 cp .env.example .env.local   # then fill in the links
 pnpm dev                     # http://localhost:3000
@@ -32,7 +31,7 @@ pnpm dev                     # http://localhost:3000
 
 ## Editing content
 
-All copy and settings are in one file: [`web/src/content/site.ts`](web/src/content/site.ts). You rarely need to touch the components to change what the site says.
+All copy and settings are in one file: [`src/content/site.ts`](src/content/site.ts). You rarely need to touch the components to change what the site says.
 
 - `config`: site name, URLs, email, which homepage headline to show (`A` / `B` / `C`), flagship name.
 - `config.trust`: the "Serving businesses in…" strip under the hero. **Keep it empty until there is a real client or pilot** in that market or industry.
@@ -54,7 +53,7 @@ These come from the positioning doc (*Ordai: Positioning & Messaging*) and apply
 ## Project structure
 
 ```
-web/
+.
 ├── src/
 │   ├── app/
 │   │   ├── layout.tsx            # shell: nav, footer, metadata, JSON-LD, theme + reveal scripts
@@ -96,7 +95,7 @@ Content is only hidden for animation once JavaScript has loaded. Visitors withou
 
 ## Environment variables
 
-Set these in `web/.env.local` locally and in your hosting dashboard for production:
+Set these in `.env.local` locally and in your hosting dashboard for production:
 
 | Variable                  | Used for                                              |
 | ------------------------- | ----------------------------------------------------- |
@@ -115,4 +114,4 @@ Without them, the site falls back to `https://ordai.ai`, a `mailto:` link and th
 
 ## Deploy
 
-Made for [Vercel](https://vercel.com): import the repo, set **Root Directory** to `web`, add the environment variables and deploy. Any host that runs Node works too: run `pnpm build && pnpm start`.
+Made for [Vercel](https://vercel.com): import the repo, add the environment variables and deploy. Any host that runs Node works too: run `pnpm build && pnpm start`.
