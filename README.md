@@ -100,10 +100,10 @@ Set these in `.env.local` locally and in your hosting dashboard for production:
 | Variable                  | Used for                                              |
 | ------------------------- | ----------------------------------------------------- |
 | `NEXT_PUBLIC_SITE_URL`    | Canonical URLs, sitemap, social share image           |
-| `NEXT_PUBLIC_BOOKING_URL` | Every "Book a strategy call" button (Cal.com, Calendly…) |
+| `NEXT_PUBLIC_BOOKING_URL` | Every "Book a strategy call" button (Calendly) |
 | `NEXT_PUBLIC_DEMO_URL`    | "Hear our AI agent live" (`tel:` link or demo URL)    |
 
-Without them, the site falls back to `https://ordai.ai`, a `mailto:` link and the on-page demo.
+Without them, the site falls back to `https://ordai.ai`, the Calendly link (`https://calendly.com/ordai-support/30min`) and the on-page demo.
 
 ## SEO
 

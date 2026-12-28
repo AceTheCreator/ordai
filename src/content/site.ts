@@ -17,10 +17,10 @@ export const config = {
   /** Production URL, used for canonical URLs, sitemap and OG images. */
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ordai.ai",
   /** Where "Book a strategy call" goes (Cal.com / Calendly link). */
-  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "mailto:hello@ordai.ai?subject=Strategy%20call",
+  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "https://calendly.com/ordai-support/30min",
   /** "Hear our AI agent live": tel: link to the demo agent, or a recorded demo URL. */
   demoUrl: process.env.NEXT_PUBLIC_DEMO_URL ?? "#frontdesk",
-  email: "hello@ordai.ai",
+  email: "hello@ordai.xyz",
   /**
    * Open decision: final homepage headline (A / B / C).
    * Words inside *asterisks* render in the muted accent tone.
